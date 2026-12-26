@@ -33,7 +33,7 @@ def typing_clip(clip_id: str, x: float, y: float, h: float, text: str, char_w: f
     )
 
 
-def render_header(t: dict[str, str]) -> str:
+def render_banner(t: dict[str, str]) -> str:
     name = up.esc(P("display_name"))
     name_fs = min(88, max(28, int(470 / max(1, len(P("display_name"))) / 0.61)))
     name_w = min(470, int(len(P("display_name")) * 0.61 * name_fs))
@@ -496,7 +496,7 @@ if __name__ == "__main__":
     theme = json.loads((ROOT / "theme.json").read_text(encoding="utf-8"))
     assets = ROOT / "assets"
     assets.mkdir(exist_ok=True)
-    for render in (render_header, render_terminal, render_divider, render_cards, render_about, render_footer):
+    for render in (render_banner, render_terminal, render_divider, render_cards, render_about, render_footer):
         name = render.__name__.removeprefix("render_")
         (assets / f"{name}.svg").write_text(render(theme), encoding="utf-8")
 
@@ -504,4 +504,4 @@ if __name__ == "__main__":
     previews.mkdir(exist_ok=True)
     for palette in json.loads((ROOT / "themes.json").read_text(encoding="utf-8")):
         target = previews / f"{palette['name']}.svg"
-        target.write_text(render_header(palette), encoding="utf-8")
+        target.write_text(render_banner(palette), encoding="utf-8")
