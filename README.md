@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/header.svg" width="100%" alt="Vito-7 · 连线世界 · Matrix 主题" />
+<img src="assets/header.svg?v=78b6b40" width="100%" alt="Vito-7 · 连线世界 · Matrix 主题" />
 <img src="assets/terminal.svg" width="100%" alt="@Vito-7 的终端会话" />
 <img src="assets/divider.svg" width="100%" alt="" />
 <img src="assets/cards.svg" width="100%" alt="Vito-7 · 公开仓库 · 含匿名私密贡献" />
