@@ -1,0 +1,56 @@
+name: Update profile
+
+on:
+  schedule:
+    - cron: "0 */12 * * *"
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "theme.json"
+      - "scripts/update_profile.py"
+      - "scripts/generate_snake.cjs"
+      - ".github/workflows/update-profile.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-profile
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Update telemetry & OSS cards
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_USERNAME: ${{ github.repository_owner }}
+          PUBLIC_CALENDAR_PATH: ${{ runner.temp }}/public-calendar.json
+          LANG_MODE: commit-weighted
+        run: python3 scripts/update_profile.py
+
+      - name: Check out the pinned Platane SVG renderer
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          repository: Platane/snk
+          ref: d8f6715049803e982ee5ff501b6b9b7d5deeb09b # v3
+          path: .snk
+          persist-credentials: false
+
+      - name: Generate contribution snake from the public calendar
+        env:
+          PUBLIC_CALENDAR_PATH: ${{ runner.temp }}/public-calendar.json
+          GITHUB_USERNAME: ${{ github.repository_owner }}
+        run: node scripts/generate_snake.cjs .snk/svg-only/dist/index.js
+
+      - name: Commit updated assets
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # The language chart is a manually refreshed aggregate.
+          git add assets/snake.svg assets/telemetry.svg assets/oss.svg
+          git diff --cached --quiet || (git commit -m "chore: update wired telemetry & snake" && git push)
