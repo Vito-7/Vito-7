@@ -199,7 +199,7 @@ def render_header(t: dict[str, str]) -> str:
     <animate attributeName="opacity" calcMode="discrete" dur="1.1s" repeatCount="indefinite"
       keyTimes="0;0.5" values="1;0"/>
   </rect>
-  <text x="60" y="246" font-size="13.5" fill="{t["muted"]}" letter-spacing="1">{up.esc(P("tagline"))}  ·  {up.esc(P("contact"))}</text>
+  <text x="60" y="246" font-size="13.5" fill="{t["muted"]}" letter-spacing="1">{up.esc(P("role"))}  ·  {up.esc(P("mode"))}</text>
 
   <!-- CRT scanlines + sweep band -->
   <rect width="1000" height="370" fill="url(#scan)"/>
